@@ -74,14 +74,21 @@ class DataGenerator:
         self.img_size= config.IMG_SIZE
 
     def create_generator(self):
+        cropper = CropImage()
+
+        def custom_preprocessor(img):
+            img = cropper.crop_img(img)
+            img = cv2.resize(img, self.img_size)
+            return preprocess_input(img)
+
         traingen = ImageDataGenerator(
-             preprocessing_function=preprocess_input,
+            preprocessing_function=custom_preprocessor,
             rotation_range=15,
             horizontal_flip=True,
             validation_split=0.2   
         )
         valgen = ImageDataGenerator(
-             preprocessing_function=preprocess_input,
+             preprocessing_function=custom_preprocessor,
             validation_split=0.2   
         )
         train_ds = traingen.flow_from_directory(
@@ -89,11 +96,15 @@ class DataGenerator:
             target_size = self.img_size,
             batch_size = self.batch_size,
             subset = 'training',
+            class_mode='categorical',
+
         )
         val_ds = valgen.flow_from_directory(
             self.base_dir,
             target_size = self.img_size,
             batch_size = self.batch_size,
             subset = 'validation',
+            class_mode='categorical',
+
         )
-        return train_ds, val_ds
+        return train_ds, val_ds 
