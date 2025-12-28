@@ -7,7 +7,7 @@ layers = tf.keras.layers
 
 class ModelBuild:
     @staticmethod
-    def build_model():
+    def build_model(train_ds, val_ds):
         base = tf.keras.applications.VGG16(
             weights="imagenet",
             include_top=False,
@@ -51,8 +51,8 @@ if __name__ =="__main__":
     factory = DataGenerator("data/Training", config)
     train_ds, val_ds = factory.create_generator()
 
-    model = model_builder.build_model()
+    model = model_builder.build_model(train_ds, val_ds)
 
-    ModelBuild.save_model(model, "models",'fine_tuned')
+    ModelBuild.save_model(model, "models",'brain_tumor')
 
       
