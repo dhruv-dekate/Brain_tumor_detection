@@ -37,4 +37,4 @@ class PredictTestData:
 if __name__ == "__main__":
     model_path = 'models/brain_tumor_model.keras'
     predict_data = PredictTestData(model_path)     
-    predict_data.predict('D:/brain_tumor_multiclass/data/Testing/no_tumor/image.jpg')
+    predict_data.predict('D:/brain_tumor_multiclass/data/Testing/meningioma_tumor/image(1).jpg')
